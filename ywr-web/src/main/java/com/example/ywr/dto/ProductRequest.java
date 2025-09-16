@@ -1,0 +1,64 @@
+package com.example.ywr.dto;
+
+import lombok.Data;
+
+import javax.validation.constraints.Min;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
+import java.io.Serializable;
+import java.math.BigDecimal;
+
+/**
+ * 商品请求参数
+ */
+@Data
+public class ProductRequest implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    /**
+     * 商品ID
+     */
+    private Long id;
+
+    /**
+     * 商品名称
+     */
+    @NotBlank(message = "商品名称不能为空")
+    private String name;
+
+    /**
+     * 商品描述
+     */
+    private String description;
+
+    /**
+     * 商品价格
+     */
+    @NotNull(message = "商品价格不能为空")
+    @Min(value = 0, message = "商品价格不能小于0")
+    private BigDecimal price;
+
+    /**
+     * 商品库存
+     */
+    @NotNull(message = "商品库存不能为空")
+    @Min(value = 0, message = "商品库存不能小于0")
+    private Integer stock;
+
+    /**
+     * 商品图片URL
+     */
+    private String imageUrl;
+
+    /**
+     * 商品状态：0-下架，1-上架
+     */
+    private Integer status = 1;
+
+    /**
+     * 商品分类ID
+     */
+    @NotNull(message = "商品分类不能为空")
+    private Long categoryId;
+}
